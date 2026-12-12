@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3D Visualizer — ChemVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>Chem<span class="brand-accent">Verse</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav-list">
+      <a class="nav-link" href="index.html"><span>⌂</span> Overview</a>
+      <a class="nav-link active" href="visualizer.html"><span>◈</span> 3D Visualizer</a>
+      <a class="nav-link" href="properties.html"><span>⌁</span> Properties</a>
+      <a class="nav-link" href="geometry.html"><span>⌘</span> Geometry Lab</a>
+      <a class="nav-link" href="simulation.html"><span>⟳</span> Simulation Lab</a>
+      <a class="nav-link" href="compare.html"><span>⇄</span> Compare</a>
+      <a class="nav-link" href="tutor.html"><span>✧</span> Tutor &amp; Quiz</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Learning workspace</span><div class="side-version">v1.0</div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>3D Visualizer</strong></div><div class="top-actions"><span class="pill"><i></i> Interactive demo</span><button class="avatar">S</button></div></header>
+    <section class="section page-section">
+      <div class="section-heading"><div><div class="eyebrow">MODULE 01</div><h2>3D Molecular Visualizer</h2><p>Pick a molecule and explore its model. Drag to rotate, scroll to zoom.</p></div></div>
+      <div class="visualizer-layout">
+        <div class="viewer-panel"><div class="viewer-toolbar"><span class="panel-title">MOLECULAR MODEL</span><div class="viewer-actions"><button id="toggleAtomLabels" class="small-button" type="button" aria-pressed="false">Show labels</button><button id="resetView" class="small-button" type="button">↺ Reset view</button></div></div><div id="viewer3d" class="viewer"></div><div class="viewer-legend"><span><i class="legend-dot oxygen"></i> Oxygen</span><span><i class="legend-dot carbon"></i> Carbon</span><span><i class="legend-dot hydrogen"></i> Hydrogen</span><span><i class="legend-dot nitrogen"></i> Nitrogen</span></div></div>
+        <div class="detail-panel"><label for="moleculeSelect">SELECT MOLECULE</label><select id="moleculeSelect"></select><button id="addMoleculeButton" class="button ghost add-molecule-button" type="button">＋ Add custom molecule</button><div class="molecule-name"><h3 id="molName">Water</h3><div id="molFormula" class="formula">H₂O</div></div><div class="detail-stats"><div><span>Electron geometry</span><strong id="molGeometry">Tetrahedral</strong></div><div><span>Molecular shape</span><strong id="molShape">Bent</strong></div><div><span>Polarity</span><strong id="molPolarity">Polar</strong></div><div><span>Bond angle</span><strong id="molAngle">104.5°</strong></div><div><span>Hybridization</span><strong id="molHybrid">sp³</strong></div><div><span>Molar mass</span><strong id="molMass">18.015 g/mol</strong></div></div><p class="dipole-line">Net dipole (relative): <strong id="molDipole">0.00</strong></p><details class="atom-analysis"><summary>Atom-by-atom analysis</summary><div class="analysis-table-wrap"><table><thead><tr><th>Atom</th><th>Neighbours</th><th>Lone pairs</th><th>Geometry</th><th>Hybridization</th></tr></thead><tbody id="atomAnalysisRows"></tbody></table></div></details><div class="concept-box"><div class="concept-title">QUICK CONCEPT</div><p id="molConcept">Water has a Bent shape with sp³ hybridization at the central atom and is polar.</p></div><button class="button primary full" id="viewProperties">View molecule properties <span>→</span></button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="addMoleculeDialog" class="molecule-dialog"><form id="addMoleculeForm" class="molecule-form"><div class="molecule-dialog-head"><div><div class="eyebrow">CUSTOM STRUCTURE</div><h2>Add a molecule</h2></div><button id="closeMoleculeDialog" class="small-button" type="button">✕</button></div><label for="customMoleculeQuery">MOLECULE NAME OR FORMULA</label><input id="customMoleculeQuery" name="query" type="text" maxlength="100" placeholder="e.g. Caffeine or C₈H₁₀N₄O₂" required><p class="molecule-form-help">ChemVerse searches PubChem for a matching 3D structure.</p><p id="customMoleculeStatus" class="molecule-form-status"></p><p id="customMoleculeError" class="molecule-form-error"></p><div class="molecule-form-actions"><button id="cancelAddMolecule" class="button ghost" type="button">Cancel</button><button id="submitCustomMolecule" class="button primary" type="submit">Find &amp; add molecule</button></div></form></dialog>
+<script src="app.js"></script><script src="analysis.js"></script><script src="molecular-viewer-fixed.js"></script><script src="custom-molecule.js"></script>
+</body></html>

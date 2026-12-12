@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemVerse — Molecular Intelligence Lab</title>
+  <meta name="description" content="Explore molecular structures in 3D, study chemical properties, and learn chemistry through interactive tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="landing-page.css" />
+</head>
+<body class="landing-page">
+  <div class="landing-shell">
+    <header class="landing-dock">
+      <a class="landing-brand" href="#home" aria-label="ChemVerse home">
+        <span class="brand-mark">✦</span><span>Chem<span class="brand-accent">Verse</span></span>
+      </a>
+      <nav class="landing-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#viewer">Viewer</a>
+        <a href="#features">Features</a>
+        <a href="#team">Team</a>
+      </nav>
+      <a class="dock-cta" href="#viewer">Launch viewer <span>↗</span></a>
+    </header>
+
+    <main class="landing-main">
+      <section id="home" class="landing-hero">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-backdrop-glow" aria-hidden="true"></div>
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> COMPUTATIONAL CHEMISTRY EXPLORER</div>
+            <h1>Explore Molecules<br><em>in 3D</em></h1>
+            <p>See chemistry from a new perspective. Rotate real molecular structures, explore their properties, and discover how atoms connect.</p>
+            <div class="hero-buttons">
+              <a class="button primary" href="#viewer">Launch Viewer <span>↗</span></a>
+              <a class="button ghost" href="#features">Learn More <span>↓</span></a>
+            </div>
+            <div class="hero-footnote"><span class="status-dot"></span> A hands-on molecular learning space</div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-preview-toolbar">
+              <span><i></i> 3D MOLECULE PREVIEW</span>
+              <span>H₂O · WATER</span>
+            </div>
+            <svg class="hero-molecule" viewBox="0 0 400 300" role="presentation">
+              <defs>
+                <radialGradient id="molecule-glow"><stop stop-color="#8e7aff" stop-opacity=".24"/><stop offset="1" stop-color="#8e7aff" stop-opacity="0"/></radialGradient>
+                <linearGradient id="oxygen-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9bb5"/><stop offset="1" stop-color="#ef4f82"/></linearGradient>
+                <linearGradient id="hydrogen-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f5ff"/><stop offset="1" stop-color="#9eb8ef"/></linearGradient>
+                <linearGradient id="bond-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9cb1ff"/><stop offset="1" stop-color="#76d9ed"/></linearGradient>
+                <filter id="atom-shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020718" flood-opacity=".5"/></filter>
+                <filter id="bond-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+              </defs>
+              <g class="hero-orbits">
+                <circle cx="200" cy="145" r="181"/>
+                <ellipse cx="200" cy="145" rx="224" ry="104" transform="rotate(-13 200 145)"/>
+                <ellipse cx="200" cy="145" rx="224" ry="104" transform="rotate(13 200 145)"/>
+              </g>
+              <circle cx="200" cy="145" r="142" fill="url(#molecule-glow)"/>
+              <g class="hero-bonds">
+                <line x1="200" y1="158" x2="109.5" y2="88" class="hero-bond-glow"/>
+                <line x1="200" y1="158" x2="290.5" y2="88" class="hero-bond-glow"/>
+                <line x1="200" y1="158" x2="109.5" y2="88" class="hero-bond"/>
+                <line x1="200" y1="158" x2="290.5" y2="88" class="hero-bond"/>
+              </g>
+              <g filter="url(#atom-shadow)">
+                <circle cx="109.5" cy="88" r="29" fill="url(#hydrogen-gradient)"/>
+                <circle cx="290.5" cy="88" r="29" fill="url(#hydrogen-gradient)"/>
+                <circle cx="200" cy="158" r="43" fill="url(#oxygen-gradient)"/>
+                <ellipse cx="187" cy="143" rx="14" ry="7" fill="#fff" opacity=".22" transform="rotate(-35 187 143)"/>
+                <ellipse cx="100.5" cy="78" rx="9" ry="4" fill="#fff" opacity=".5" transform="rotate(-35 100.5 78)"/>
+                <ellipse cx="281.5" cy="78" rx="9" ry="4" fill="#fff" opacity=".5" transform="rotate(-35 281.5 78)"/>
+              </g>
+              <g class="hero-atom-labels">
+                <text x="109.5" y="96">H</text>
+                <text x="290.5" y="96">H</text>
+                <text x="200" y="169">O</text>
+              </g>
+            </svg>
+            <div class="hero-float-note hero-float-note-left">
+              <span>O</span><div><small>CENTER ATOM</small><strong>Oxygen</strong></div>
+            </div>
+            <div class="hero-float-note hero-float-note-right">
+              <strong>104.5°</strong><small>Bond angle</small>
+            </div>
+            <div class="hero-caption">
+              <span class="hero-caption-label">MOLECULAR GEOMETRY</span>
+              <div><strong>H₂O</strong><span>Bent molecule</span><span class="hero-angle">104.5°</span></div>
+            </div>
+          </div>
+        </div>
+        <a class="hero-scroll-cue" href="#features" aria-label="Scroll to explore ChemVerse">
+          <span></span> SCROLL TO EXPLORE
+        </a>
+      </section>
+
+      <section id="features" class="landing-section features-section" aria-labelledby="features-title">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CHEMISTRY TOOLKIT</div>
+            <h2 id="features-title">Explore every layer</h2>
+            <p>Six interactive modules to make molecular chemistry tangible.</p>
+          </div>
+          <div class="tiny-tag">6 MODULES</div>
+        </div>
+        <div class="module-grid">
+          <a class="module-card reveal-on-scroll" href="visualizer.html"><div class="module-icon blue">◈</div><div class="module-number">MODULE 01</div><h3>3D Molecular Visualizer</h3><p>Rotate, zoom and inspect molecular structures in 3D.</p><span class="card-arrow">↗</span></a>
+          <a class="module-card reveal-on-scroll" href="properties.html"><div class="module-icon purple">⌁</div><div class="module-number">MODULE 02</div><h3>Properties Analyzer</h3><p>Explore formula, mass, polarity and geometry.</p><span class="card-arrow">↗</span></a>
+          <a class="module-card reveal-on-scroll" href="geometry.html"><div class="module-icon mint">⌘</div><div class="module-number">MODULE 03</div><h3>Geometry &amp; Z-Matrix</h3><p>Learn Lewis structures, VSEPR and molecular shape.</p><span class="card-arrow">↗</span></a>
+          <a class="module-card reveal-on-scroll" href="simulation.html"><div class="module-icon amber">⟳</div><div class="module-number">MODULE 04</div><h3>Simulation Lab</h3><p>Understand optimization and molecular energy.</p><span class="card-arrow">↗</span></a>
+          <a class="module-card reveal-on-scroll" href="compare.html"><div class="module-icon rose">⇄</div><div class="module-number">MODULE 05</div><h3>Molecule Comparison</h3><p>Compare shape, mass, polarity and bond angles.</p><span class="card-arrow">↗</span></a>
+          <a class="module-card reveal-on-scroll" href="tutor.html"><div class="module-icon cyan">✧</div><div class="module-number">MODULE 06</div><h3>Chemistry Tutor &amp; Quiz</h3><p>Review concepts, test yourself and get feedback.</p><span class="card-arrow">↗</span></a>
+        </div>
+      </section>
+
+      <section id="viewer" class="landing-section viewer-section" aria-labelledby="viewer-title">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE MOLECULAR LAB</div>
+            <h2 id="viewer-title">Meet the molecules</h2>
+            <p>Choose a structure. Drag to rotate, scroll to zoom, and inspect each atom.</p>
+          </div>
+          <a class="text-link" href="visualizer.html">Open full viewer <span>↗</span></a>
+        </div>
+        <div class="visualizer-layout">
+          <div class="viewer-panel reveal-on-scroll">
+            <div class="viewer-toolbar">
+              <span class="panel-title">BALL-AND-STICK MODEL</span>
+              <div class="viewer-actions">
+                <button id="toggleAtomLabels" class="small-button" type="button" aria-pressed="false">Show labels</button>
+                <button id="resetView" class="small-button" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div id="viewer3d" class="viewer"></div>
+            <div class="viewer-legend">
+              <span><i class="legend-dot oxygen"></i> Oxygen</span>
+              <span><i class="legend-dot carbon"></i> Carbon</span>
+              <span><i class="legend-dot hydrogen"></i> Hydrogen</span>
+              <span><i class="legend-dot nitrogen"></i> Nitrogen</span>
+            </div>
+          </div>
+          <aside class="detail-panel viewer-details reveal-on-scroll">
+            <label for="moleculeSelect">SELECT A MOLECULE</label>
+            <select id="moleculeSelect"></select>
+            <button id="addMoleculeButton" class="button ghost add-molecule-button" type="button">＋ Add molecule</button>
+            <div class="molecule-name"><h3 id="molName">Water</h3><div id="molFormula" class="formula">H₂O</div></div>
+            <div class="detail-stats">
+              <div><span>Electron geometry</span><strong id="molGeometry">Tetrahedral</strong></div>
+              <div><span>Molecular shape</span><strong id="molShape">Bent</strong></div>
+              <div><span>Polarity</span><strong id="molPolarity">Polar</strong></div>
+              <div><span>Bond angle</span><strong id="molAngle">104.5°</strong></div>
+              <div><span>Hybridization</span><strong id="molHybrid">sp³</strong></div>
+              <div><span>Molar mass</span><strong id="molMass">18.015 g/mol</strong></div>
+            </div>
+            <p class="dipole-line">Net dipole (relative): <strong id="molDipole">0.00</strong></p>
+            <div class="concept-box">
+              <div class="concept-title">QUICK CONCEPT</div>
+              <p id="molConcept">Water has a bent shape with sp³ hybridization at the central atom and is polar.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about" class="landing-section about-project" aria-labelledby="about-title">
+        <div class="about-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> ABOUT THE PROJECT</div>
+            <h2 id="about-title">ChemVerse: molecular learning, made interactive</h2>
+          </div>
+          <span class="about-badge">STUDENT PROJECT</span>
+        </div>
+        <div class="about-grid">
+          <article class="about-card about-wide">
+            <div class="about-icon blue">✦</div>
+            <div><span class="about-label">IDEA BEHIND CHEMVERSE</span><p>ChemVerse makes abstract chemistry concepts easier to understand by presenting molecular structures, properties, geometry and simulations through a clear, interactive workspace.</p></div>
+          </article>
+          <article class="about-card">
+            <div class="about-icon mint">◎</div>
+            <div><span class="about-label">PROJECT SCOPE</span><p>Explore 3D molecules, analyze common chemical properties, study Lewis structures and VSEPR geometry, compare compounds, run available RDKit optimizations, and reinforce concepts with a tutor and quiz.</p></div>
+          </article>
+          <article class="about-card">
+            <div class="about-icon amber">△</div>
+            <div><span class="about-label">LIMITATIONS</span><p>ChemVerse is an educational interface, not a substitute for laboratory software or experimental validation. Available calculations depend on the local backend and may use molecular-mechanics approximations rather than quantum-chemistry methods.</p></div>
+          </article>
+          <article class="about-card about-wide disclaimer-card">
+            <div class="about-icon rose">ⓘ</div>
+            <div><span class="about-label">DISCLAIMER</span><p>Information and results shown in ChemVerse are for learning and demonstration purposes only. Values, visualizations and generated explanations should be verified with reliable scientific sources, textbooks or a qualified educator before academic or professional use.</p></div>
+          </article>
+        </div>
+        <div id="team" class="team-panel">
+          <div class="team-heading">
+            <div><span class="about-label">PROJECT TEAM</span><h3>Meet the creators</h3></div>
+            <span class="team-count">6 MEMBERS</span>
+          </div>
+          <div class="team-grid" aria-label="ChemVerse project team">
+            <div class="team-member reveal-on-scroll"><span>SG</span><strong>Srushti Gaikwad</strong></div>
+            <div class="team-member reveal-on-scroll"><span>UN</span><strong>U. Nandini</strong></div>
+            <div class="team-member reveal-on-scroll"><span>TV</span><strong>Thanya Vaarshini</strong></div>
+            <div class="team-member reveal-on-scroll"><span>DN</span><strong>Dev Nanda</strong></div>
+            <div class="team-member reveal-on-scroll"><span>P</span><strong>Pooja</strong></div>
+            <div class="team-member reveal-on-scroll"><span>S</span><strong>Sanjana</strong></div>
+          </div>
+        </div>
+        <div class="bottom-note"><span class="note-icon">ⓘ</span><span><strong>Science note:</strong> RDKit molecular-mechanics optimizations run through the local backend. Psi4 and other quantum-chemistry calculations are not yet included. RDKit results are labeled by backend and force field.</span></div>
+      </section>
+      <footer class="landing-footer">
+        <a class="landing-brand" href="#home"><span class="brand-mark">✦</span><span>Chem<span class="brand-accent">Verse</span></span></a>
+        <span>Explore molecules. Understand chemistry.</span>
+        <a href="#home">Back to top ↑</a>
+      </footer>
+    </main>
+  </div>
+  <dialog id="addMoleculeDialog" class="molecule-dialog">
+    <form id="addMoleculeForm" class="molecule-form">
+      <div class="molecule-dialog-head">
+        <div><div class="eyebrow">CUSTOM STRUCTURE</div><h2>Add a molecule</h2></div>
+        <button id="closeMoleculeDialog" class="small-button" type="button">✕</button>
+      </div>
+      <label for="customMoleculeQuery">MOLECULE NAME OR FORMULA</label>
+      <input id="customMoleculeQuery" name="query" type="text" maxlength="100" placeholder="e.g. Caffeine or C₈H₁₀N₄O₂" required>
+      <p class="molecule-form-help">ChemVerse searches PubChem for a matching 3D structure.</p>
+      <p id="customMoleculeStatus" class="molecule-form-status"></p>
+      <p id="customMoleculeError" class="molecule-form-error"></p>
+      <div class="molecule-form-actions">
+        <button id="cancelAddMolecule" class="button ghost" type="button">Cancel</button>
+        <button id="submitCustomMolecule" class="button primary" type="submit">Find &amp; add molecule</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="analysis.js"></script>
+  <script src="app.js"></script>
+  <script src="molecular-viewer-fixed.js"></script>
+  <script src="custom-molecule.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="landing-effects.js"></script>
+</body>
+</html>
